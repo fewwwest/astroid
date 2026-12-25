@@ -1,0 +1,43 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn AZE;
+languagesystem latn CRT;
+languagesystem latn KAZ;
+languagesystem latn TAT;
+languagesystem latn TRK;
+languagesystem latn ROM;
+languagesystem latn MOL;
+
+@TopMarks = [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb];
+
+feature ccmp {
+    lookup softdotted {
+        sub [i j]' @TopMarks by [dotlessi dotlessj];
+        sub [i j]' [commaaccentcomb cedillacomb ogonekcomb] @TopMarks by [dotlessi dotlessj];
+    } softdotted;
+    # Lithuanian: i with ogonek loses its dot under an accent
+    lookup iogonekopen {
+        sub iogonek by dotlessi ogonekcomb;
+    } iogonekopen;
+    lookup iogonekdotless {
+        sub iogonek' lookup iogonekopen @TopMarks;
+        sub iogonek' lookup iogonekopen [commaaccentcomb cedillacomb ogonekcomb] @TopMarks;
+    } iogonekdotless;
+} ccmp;
+
+feature locl {
+    script latn;
+    language AZE; lookup trk { sub i by i.loclTRK; } trk;
+    language CRT; lookup trk;
+    language KAZ; lookup trk;
+    language TAT; lookup trk;
+    language TRK; lookup trk;
+    language ROM; lookup rom { sub Scedilla by uni0218; sub scedilla by uni0219; } rom;
+    language MOL; lookup rom;
+} locl;
+
+# proportional figures are the default; .tf share the width of the maths signs
+feature tnum {
+    sub [zero one two three four five six seven eight nine]
+     by [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
+} tnum;

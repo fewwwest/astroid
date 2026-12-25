@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ncaron" format="2">
+  <advance width="1525"/>
+  <unicode hex="0147"/>
+  <anchor x="762.0" y="1740" name="top"/>
+  <anchor x="762.0" y="0" name="bottom"/>
+  <anchor x="762.0" y="0" name="ogonek"/>
+  <outline>
+    <component base="N"/>
+    <component base="caroncomb" xOffset="762.0" yOffset="1400"/>
+  </outline>
+</glyph>

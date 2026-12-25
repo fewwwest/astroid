@@ -1,0 +1,8 @@
+sources:
+  - Astroid-Regular.ufo
+familyName: Astroid
+buildVariable: false
+buildOTF: false
+buildWebfont: true
+autohintTTF: true
+extraFontmakeArgs: "--conversion-error 0.0002"
